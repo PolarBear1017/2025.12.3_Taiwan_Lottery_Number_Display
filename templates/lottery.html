@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8" />
+    <title>台灣彩券號碼展示</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>台灣彩券號碼展示（威力彩）</h1>
+
+    {% if error %}
+        <p class="error">發生錯誤：{{ error }}</p>
+    {% else %}
+        <h2>第一區號碼</h2>
+        <div class="numbers">
+            {% for n in main_numbers %}
+                <div class="ball main-ball">{{ n }}</div>
+            {% endfor %}
+        </div>
+
+        <h2>第二區</h2>
+        <div class="numbers">
+            <div class="ball special-ball">{{ special }}</div>
+        </div>
+    {% endif %}
+
+    <p class="note">
+        made by HuiFan
+    </p>
+</div>
+</body>
+</html>
